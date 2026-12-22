@@ -575,3 +575,23 @@ meta if target.os == linux {
           (expression_body
             (string_literal
               (string_content))))))))
+
+========================================
+a labelled block used as a value
+========================================
+
+const v = blk: {
+    break blk 1
+}
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (labeled_expression
+      (label)
+      (block
+        (break_expression
+          (label)
+          (integer_literal))))))

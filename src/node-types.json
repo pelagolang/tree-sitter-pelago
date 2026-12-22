@@ -104,6 +104,10 @@
         "named": true
       },
       {
+        "type": "labeled_expression",
+        "named": true
+      },
+      {
         "type": "list_builder",
         "named": true
       },
@@ -584,6 +588,10 @@
             "named": true
           },
           {
+            "type": "labeled_expression",
+            "named": true
+          },
+          {
             "type": "list_builder",
             "named": true
           },
@@ -914,6 +922,10 @@
           "named": true
         },
         {
+          "type": "labeled_expression",
+          "named": true
+        },
+        {
           "type": "list_builder",
           "named": true
         },
@@ -1168,6 +1180,10 @@
           },
           {
             "type": "is_expression",
+            "named": true
+          },
+          {
+            "type": "labeled_expression",
             "named": true
           },
           {
@@ -1499,6 +1515,10 @@
             "named": true
           },
           {
+            "type": "labeled_expression",
+            "named": true
+          },
+          {
             "type": "list_builder",
             "named": true
           },
@@ -1686,10 +1706,6 @@
           "named": true
         },
         {
-          "type": "labeled_expression",
-          "named": true
-        },
-        {
           "type": "mod_declaration",
           "named": true
         },
@@ -1849,6 +1865,10 @@
           },
           {
             "type": "is_expression",
+            "named": true
+          },
+          {
+            "type": "labeled_expression",
             "named": true
           },
           {
@@ -2081,6 +2101,10 @@
           },
           {
             "type": "is_expression",
+            "named": true
+          },
+          {
+            "type": "labeled_expression",
             "named": true
           },
           {
@@ -2319,6 +2343,10 @@
           },
           {
             "type": "is_expression",
+            "named": true
+          },
+          {
+            "type": "labeled_expression",
             "named": true
           },
           {
@@ -2771,6 +2799,10 @@
             "named": true
           },
           {
+            "type": "labeled_expression",
+            "named": true
+          },
+          {
             "type": "list_builder",
             "named": true
           },
@@ -2996,6 +3028,10 @@
         },
         {
           "type": "is_expression",
+          "named": true
+        },
+        {
+          "type": "labeled_expression",
           "named": true
         },
         {
@@ -3716,6 +3752,10 @@
           },
           {
             "type": "is_expression",
+            "named": true
+          },
+          {
+            "type": "labeled_expression",
             "named": true
           },
           {
@@ -4484,6 +4524,10 @@
             "named": true
           },
           {
+            "type": "labeled_expression",
+            "named": true
+          },
+          {
             "type": "list_builder",
             "named": true
           },
@@ -4786,6 +4830,10 @@
           },
           {
             "type": "is_expression",
+            "named": true
+          },
+          {
+            "type": "labeled_expression",
             "named": true
           },
           {
@@ -5245,6 +5293,10 @@
           "named": true
         },
         {
+          "type": "labeled_expression",
+          "named": true
+        },
+        {
           "type": "list_builder",
           "named": true
         },
@@ -5662,6 +5714,10 @@
         {
           "type": "parameter",
           "named": true
+        },
+        {
+          "type": "variadic_marker",
+          "named": true
         }
       ]
     }
@@ -5820,6 +5876,10 @@
           },
           {
             "type": "is_expression",
+            "named": true
+          },
+          {
+            "type": "labeled_expression",
             "named": true
           },
           {
@@ -6045,6 +6105,10 @@
             "named": true
           },
           {
+            "type": "labeled_expression",
+            "named": true
+          },
+          {
             "type": "list_builder",
             "named": true
           },
@@ -6264,6 +6328,10 @@
           },
           {
             "type": "is_expression",
+            "named": true
+          },
+          {
+            "type": "labeled_expression",
             "named": true
           },
           {
@@ -6767,10 +6835,6 @@
           "named": true
         },
         {
-          "type": "labeled_expression",
-          "named": true
-        },
-        {
           "type": "mod_declaration",
           "named": true
         },
@@ -7072,10 +7136,6 @@
           "named": true
         },
         {
-          "type": "labeled_expression",
-          "named": true
-        },
-        {
           "type": "mod_declaration",
           "named": true
         },
@@ -7259,6 +7319,10 @@
           },
           {
             "type": "is_expression",
+            "named": true
+          },
+          {
+            "type": "labeled_expression",
             "named": true
           },
           {
@@ -7533,6 +7597,10 @@
         },
         {
           "type": "is_expression",
+          "named": true
+        },
+        {
+          "type": "labeled_expression",
           "named": true
         },
         {
@@ -7975,6 +8043,10 @@
             "named": true
           },
           {
+            "type": "labeled_expression",
+            "named": true
+          },
+          {
             "type": "list_builder",
             "named": true
           },
@@ -8276,6 +8348,10 @@
           "named": true
         },
         {
+          "type": "labeled_expression",
+          "named": true
+        },
+        {
           "type": "list_builder",
           "named": true
         },
@@ -8451,6 +8527,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "variadic_marker",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "variant_field",

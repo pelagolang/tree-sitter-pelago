@@ -112,8 +112,6 @@ The grammar is meant for editors, so it is a little more forgiving in some place
 
 * It does not run the compiler's syntax checks (`check.rs`): `break` outside a loop, a function without a body,
   repeated parameter names, `init` outside a type and so on are not errors here.
-* Not supported yet: foreign functions (`ext "C" fn`) and a labelled block used as a value. Files that use them
-  show `ERROR` nodes.
 * Not accepted although the compiler's parser takes them: `deinit() -> T { }` (a `deinit` takes nothing) and fields
   inside an `impl` body. Both are rejected by the compiler's own syntax checks anyway.
 * More forgiving: members of a type body need no separator between them, struct literal fields may omit commas,

@@ -749,3 +749,25 @@ test "addition works" {
                   (argument
                     (integer_literal))))
               (integer_literal))))))))
+
+========================================
+a C variadic function
+========================================
+
+ext "C" fn printf(fmt: ptr, ...) -> int32
+
+---
+
+(source_file
+  (function_declaration
+    (modifiers
+      (ext_modifier)
+      (string_literal
+        (string_content)))
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (type_identifier))
+      (variadic_marker))
+    (type_identifier)))
