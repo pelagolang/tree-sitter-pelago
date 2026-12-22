@@ -96,17 +96,15 @@ scanned, because they cannot be written as a regular expression.
 * Strings are `string_literal` nodes with `string_content`, `escape_sequence` and `interpolation` children;
   `#name` and `#(expr)` contain a real `identifier` or expression.
 * `modifiers` hold the modifier keywords of a declaration; `attribute` nodes (`@name(args)`) come before them.
-* `super` is accepted as an expression (the design docs use it) although the compiler does not parse it yet.
+* `super` is accepted as an expression (`super.method()`).
 
 ## How it is checked
 
 * `tree-sitter test` runs `test/corpus/*.txt`, small snippets per construct with the expected trees.
-* `script/check-corpus.sh <pelago checkout>` parses every `.pel` file (examples, benches, tests, `compiler/core/core.pel`) (about 2000
-  lines of real library code) and exits non-zero on any `ERROR` or `MISSING` node.
+* `script/check-corpus.sh <pelago checkout>` parses every `.pel` file (examples, benches, tests, `compiler/core/core.pel`) and exits non-zero on any `ERROR` or `MISSING` node.
 * The snippets in the compiler's parser tests (`compiler/src/parser/tests.rs`: the arguments of `one(...)`, `all(...)`,
-  `assert_clean(...)` and `assert_flagged(...)`) and the code blocks of its design documents were also parsed with
-  this grammar and compared with the compiler: nothing the compiler's parser accepts is rejected here, except for the
-  differences below.
+  `assert_clean(...)` and `assert_flagged(...)`) were also parsed with this grammar and compared with the
+  compiler. The known differences are listed below.
 
 ## Differences from the compiler's parser
 
@@ -114,6 +112,8 @@ The grammar is meant for editors, so it is a little more forgiving in some place
 
 * It does not run the compiler's syntax checks (`check.rs`): `break` outside a loop, a function without a body,
   repeated parameter names, `init` outside a type and so on are not errors here.
+* Not supported yet: foreign functions (`ext "C" fn`) and a labelled block used as a value. Files that use them
+  show `ERROR` nodes.
 * Not accepted although the compiler's parser takes them: `deinit() -> T { }` (a `deinit` takes nothing) and fields
   inside an `impl` body. Both are rejected by the compiler's own syntax checks anyway.
 * More forgiving: members of a type body need no separator between them, struct literal fields may omit commas,
