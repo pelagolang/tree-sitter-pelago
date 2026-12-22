@@ -111,7 +111,9 @@ module.exports = grammar({
     [$._pattern, $.scoped_identifier],
     [$._pattern, $.variant_pattern],
     [$.range_pattern],
-    [$.continue_expression],],
+    [$.continue_expression],
+    [$._operand, $.labeled_expression],
+  ],
 
   rules: {
     source_file: ($) => optional($._statements),
@@ -132,15 +134,20 @@ module.exports = grammar({
         ),
       ),
 
-    _statement: ($) => choice($._declaration, $._expression, $.update_expression, $.labeled_expression),
+    _statement: ($) => choice($._declaration, $._expression, $.update_expression),
 
     update_expression: ($) => prec(PREC.postfix, seq($._operand, choice('++', '--'))),
 
+    // A labelled loop or block is a value too: `break name value` gives it. Where `name:` can also be read
+    // as something else (a map key, the middle of a ternary), that reading wins.
     labeled_expression: ($) =>
-      seq(
-        field('label', alias($.identifier, $.label)),
-        ':',
-        choice($.for_expression, $.while_expression, $.loop_expression, $.do_while_expression, $.block),
+      prec.dynamic(
+        -1,
+        seq(
+          field('label', alias($.identifier, $.label)),
+          ':',
+          choice($.for_expression, $.while_expression, $.loop_expression, $.do_while_expression, $.block),
+        ),
       ),
 
     block: ($) => seq(alias($._block_lbrace, '{'), optional($._statements), '}'),
@@ -211,7 +218,10 @@ module.exports = grammar({
 
     expression_body: ($) => seq('=', $._expression),
 
-    parameter_list: ($) => seq('(', list($.parameter), ')'),
+    parameter_list: ($) => seq('(', list(choice($.parameter, $.variadic_marker)), ')'),
+
+    // The bare `...` that closes the parameters of a C variadic: `ext "C" fn printf(fmt: ptr, ...)`.
+    variadic_marker: ($) => '...',
 
     mode: ($) => choice('let', 'inout', 'sink'),
 
@@ -516,6 +526,7 @@ module.exports = grammar({
         $.set_builder,
         $.soa_expression,
         $.block,
+        $.labeled_expression,
         $.if_expression,
         $.unless_expression,
         $.switch_expression,

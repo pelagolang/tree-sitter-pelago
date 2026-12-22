@@ -96,10 +96,6 @@
         {
           "type": "SYMBOL",
           "name": "update_expression"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "labeled_expression"
         }
       ]
     },
@@ -130,51 +126,55 @@
       }
     },
     "labeled_expression": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "FIELD",
-          "name": "label",
-          "content": {
-            "type": "ALIAS",
+      "type": "PREC_DYNAMIC",
+      "value": -1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "label",
             "content": {
-              "type": "SYMBOL",
-              "name": "identifier"
-            },
-            "named": true,
-            "value": "label"
-          }
-        },
-        {
-          "type": "STRING",
-          "value": ":"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "for_expression"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "while_expression"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "loop_expression"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "do_while_expression"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "block"
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "identifier"
+              },
+              "named": true,
+              "value": "label"
             }
-          ]
-        }
-      ]
+          },
+          {
+            "type": "STRING",
+            "value": ":"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "for_expression"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "while_expression"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "loop_expression"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "do_while_expression"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "block"
+              }
+            ]
+          }
+        ]
+      }
     },
     "block": {
       "type": "SEQ",
@@ -681,8 +681,17 @@
                   "type": "SEQ",
                   "members": [
                     {
-                      "type": "SYMBOL",
-                      "name": "parameter"
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "parameter"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "variadic_marker"
+                        }
+                      ]
                     },
                     {
                       "type": "REPEAT",
@@ -694,8 +703,17 @@
                             "value": ","
                           },
                           {
-                            "type": "SYMBOL",
-                            "name": "parameter"
+                            "type": "CHOICE",
+                            "members": [
+                              {
+                                "type": "SYMBOL",
+                                "name": "parameter"
+                              },
+                              {
+                                "type": "SYMBOL",
+                                "name": "variadic_marker"
+                              }
+                            ]
                           }
                         ]
                       }
@@ -726,6 +744,10 @@
           "value": ")"
         }
       ]
+    },
+    "variadic_marker": {
+      "type": "STRING",
+      "value": "..."
     },
     "mode": {
       "type": "CHOICE",
@@ -4026,6 +4048,10 @@
         {
           "type": "SYMBOL",
           "name": "block"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "labeled_expression"
         },
         {
           "type": "SYMBOL",
@@ -8011,6 +8037,10 @@
     ],
     [
       "continue_expression"
+    ],
+    [
+      "_operand",
+      "labeled_expression"
     ]
   ],
   "precedences": [],

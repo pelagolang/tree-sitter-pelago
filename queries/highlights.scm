@@ -33,6 +33,7 @@
 (self_type) @type.builtin
 
 (label) @label
+(variadic_marker) @punctuation.special
 
 (module_path (identifier) @module)
 (import_path (module_path (identifier) @module))
