@@ -771,3 +771,30 @@ ext "C" fn printf(fmt: ptr, ...) -> int32
         (type_identifier))
       (variadic_marker))
     (type_identifier)))
+
+================================================================================
+Bit fields of a C struct
+================================================================================
+
+@c struct header {
+    version: uint32 : 4 = 4
+    _: uint32 : 3
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_declaration
+    (attribute
+      (identifier))
+    (type_identifier)
+    (field_declaration_list
+      (field_declaration
+        (identifier)
+        (type_identifier)
+        (integer_literal)
+        (integer_literal))
+      (field_declaration
+        (identifier)
+        (type_identifier)
+        (integer_literal)))))
