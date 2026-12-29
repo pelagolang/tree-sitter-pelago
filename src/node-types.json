@@ -3527,6 +3527,16 @@
     "type": "field_declaration",
     "named": true,
     "fields": {
+      "bits": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "integer_literal",
+            "named": true
+          }
+        ]
+      },
       "default": {
         "multiple": false,
         "required": false,

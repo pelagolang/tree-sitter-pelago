@@ -272,6 +272,8 @@ module.exports = grammar({
         field('name', $.identifier),
         ':',
         field('type', $._type),
+        // `name: uint32 : 4`, a bit field of a `@c struct`; `_` pads.
+        optional(seq(':', field('bits', $.integer_literal))),
         optional(seq('=', field('default', $._expression))),
       ),
 
