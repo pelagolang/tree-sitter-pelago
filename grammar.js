@@ -95,6 +95,8 @@ module.exports = grammar({
   supertypes: ($) => [$._expression, $._type, $._pattern],
 
   conflicts: ($) => [
+    // `pub pkg: int` (a field named `pkg`) against `pub pkg name` (the modifier).
+    [$.visibility_modifier],
     [$.where_clause],
     [$._statements],
     [$.switch_arm],
@@ -269,7 +271,8 @@ module.exports = grammar({
       seq(
         repeat($.attribute),
         optional($.modifiers),
-        field('name', $.identifier),
+        // `pub pkg: int` is a public field named `pkg`.
+        field('name', choice($.identifier, alias('pkg', $.identifier))),
         ':',
         field('type', $._type),
         // `name: uint32 : 4`, a bit field of a `@c struct`; `_` pads.

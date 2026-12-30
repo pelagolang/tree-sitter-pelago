@@ -824,3 +824,28 @@ test "sorted" (xs: [int], n: int from 0..=9) {
           (integer_literal)
           (integer_literal))))
     (block)))
+
+================================================================================
+pkg as a field name
+================================================================================
+struct t {
+  pub pkg: int
+  pub pkg pkg: int
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_declaration
+    (type_identifier)
+    (field_declaration_list
+      (field_declaration
+        (modifiers
+          (visibility_modifier))
+        (identifier)
+        (type_identifier))
+      (field_declaration
+        (modifiers
+          (visibility_modifier))
+        (identifier)
+        (type_identifier)))))
