@@ -353,7 +353,23 @@ module.exports = grammar({
         field('type', $._type),
       ),
 
-    test_declaration: ($) => seq(alias($._test_kw, 'test'), field('name', $.string_literal), field('body', $.block)),
+    test_declaration: ($) =>
+      seq(
+        alias($._test_kw, 'test'),
+        field('name', $.string_literal),
+        optional(field('parameters', $.test_parameters)),
+        field('body', $.block),
+      ),
+
+    test_parameters: ($) => seq('(', list($.test_parameter), ')'),
+
+    test_parameter: ($) =>
+      seq(
+        field('name', $.identifier),
+        ':',
+        field('type', $._type),
+        optional(seq('from', field('from', $._expression))),
+      ),
 
     // ---- Types -----------------------------------------------------------------------------
 
